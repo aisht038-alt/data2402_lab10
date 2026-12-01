@@ -1,6 +1,7 @@
 import pandas as pd
 
 def task1_load_explore():
+    
     prices_df = pd.read_csv("prices.csv")
     trades_df = pd.read_csv("trades.csv")
 
@@ -23,6 +24,7 @@ def task1_load_explore():
     return prices_df, trades_df
 
 def task2_group_trades(trades_df):
+
     trades = trades_df.copy()
     trades["purchase_date"] = pd.to_datetime(trades["purchase_date"])
 
@@ -48,3 +50,13 @@ def task2_group_trades(trades_df):
     print("Most trades:", [d.date() for d in by_date.index[by_date["num_trades"] == top]],
           f"({top} trades)")
     return by_stock, by_date
+
+def task3_group_prices(prices_df):
+
+    result = prices_df.groupby("stock")["price"].agg(["mean", "min", "max"])
+    result["range"] = result["max"] - result["min"]
+
+    print(result, "\n")
+    print("Highest average price:", result["mean"].idxmax())
+    print("Widest price range:", result["range"].idxmax())
+    return result
