@@ -21,3 +21,30 @@ def task1_load_explore():
     print("Grouping columns: 'stock' (prices + trades), 'purchase_date' (trades)")
     print("Value columns: 'qty' (trades), 'price' (prices)")
     return prices_df, trades_df
+
+def task2_group_trades(trades_df):
+    trades = trades_df.copy()
+    trades["purchase_date"] = pd.to_datetime(trades["purchase_date"])
+
+    # Part A: by stock. qty NaN is skipped by sum/mean; count of trade_id = number of trades
+    by_stock = trades.groupby("stock").agg(
+        total_qty=("qty", "sum"),
+        avg_qty=("qty", "mean"),
+        num_trades=("trade_id", "count"),
+    )
+
+    # Part B: by purchase date
+    by_date = trades.groupby("purchase_date").agg(
+        total_qty=("qty", "sum"),
+        num_trades=("trade_id", "count"),
+        avg_qty=("qty", "mean"),
+    )
+
+    print("Part A - by stock:\n", by_stock, "\n")
+    print("Part B - by purchase date:\n", by_date, "\n")
+    print("Highest total quantity (stock):", by_stock["total_qty"].idxmax())
+    print("Highest total quantity (date):", by_date["total_qty"].idxmax().date())
+    top = by_date["num_trades"].max()
+    print("Most trades:", [d.date() for d in by_date.index[by_date["num_trades"] == top]],
+          f"({top} trades)")
+    return by_stock, by_date
