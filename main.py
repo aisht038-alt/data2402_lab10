@@ -1,7 +1,7 @@
 import pandas as pd
 
 def task1_load_explore():
-    
+
     prices_df = pd.read_csv("prices.csv")
     trades_df = pd.read_csv("trades.csv")
 
@@ -59,4 +59,17 @@ def task3_group_prices(prices_df):
     print(result, "\n")
     print("Highest average price:", result["mean"].idxmax())
     print("Widest price range:", result["range"].idxmax())
+    return result
+
+def task4_group_multiple_columns(trades_df):
+    
+    trades = trades_df.copy()
+    trades["purchase_date"] = pd.to_datetime(trades["purchase_date"])
+
+    result = trades.groupby(["stock", "purchase_date"]).agg(
+        total_qty=("qty", "sum"),
+        num_trades=("trade_id", "count"),
+        avg_qty=("qty", "mean"),
+    )
+    print(result)
     return result
