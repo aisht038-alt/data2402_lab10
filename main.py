@@ -1,9 +1,9 @@
 import pandas as pd
 
-def task1_load_explore():
+def task1_load_explore(file_one: str, file_two: str):
 
-    prices_df = pd.read_csv("prices.csv")
-    trades_df = pd.read_csv("trades.csv")
+    prices_df = pd.read_csv(file_one)
+    trades_df = pd.read_csv(file_two)
 
     print("===== prices.csv =====")
     print(prices_df.head(), "\n")
@@ -25,7 +25,7 @@ def task1_load_explore():
 
 def task2_group_trades(trades_df):
 
-    trades = trades_df.copy()
+    trades = trades_df
     trades["purchase_date"] = pd.to_datetime(trades["purchase_date"])
 
     # Part A: by stock. qty NaN is skipped by sum/mean; count of trade_id = number of trades
@@ -63,7 +63,7 @@ def task3_group_prices(prices_df):
 
 def task4_group_multiple_columns(trades_df):
     
-    trades = trades_df.copy()
+    trades = trades_df
     trades["purchase_date"] = pd.to_datetime(trades["purchase_date"])
 
     result = trades.groupby(["stock", "purchase_date"]).agg(
@@ -73,3 +73,16 @@ def task4_group_multiple_columns(trades_df):
     )
     print(result)
     return result
+
+def main() -> None:
+
+    file_one = ('prices.csv')
+    file_two = ('trades.csv')
+
+    prices_df, trades_df = task1_load_explore(file_one, file_two)
+    task2_group_trades(trades_df)
+    task3_group_prices(prices_df)
+    task4_group_multiple_columns(trades_df)
+
+if __name__ == '__main__':
+    main()
